@@ -30,26 +30,25 @@ def run_puzzle(puzzle):
         return None
     
     def view_progress():
-        print("\n===== PUZZLE PROGRESS =====")
+            print("\n===== PUZZLE PROGRESS =====")
 
-        locked = False
+            current_puzzle = get_current_puzzle()
 
-        for i, puzzle in enumerate(escape_puzzles, start=1):
+            for i, puzzle in enumerate(escape_puzzles, start=1):
 
-            if puzzle.get_status():
-                status = "SOLVED"
+                if puzzle.get_status():
+                    status = "SOLVED"
 
-            elif locked:
-                status = "LOCKED"
+                elif puzzle == current_puzzle:
+                    if puzzle.is_not_locked_out():
+                        status = "AVAILABLE"
+                    else:
+                        status = "SECURITY LOCKED"
 
-            elif not puzzle.is_not_locked_out():
-                status = "SECURITY LOCKED"
-                locked = True
+                else:
+                    status = "LOCKED"
 
-            else:
-                status = "AVAILABLE"
-
-            print(f"{i}. {puzzle.puzzle_name} - {status}")
+                print(f"{i}. {puzzle.puzzle_name} - {status}")
 
     def view_attempts():
         print("\n===== INCORRECT ATTEMPTS =====")
@@ -65,4 +64,25 @@ def run_puzzle(puzzle):
         print(f"Total Incorrect Attempts: {total_attempts}")
 
     def solve_current_puzzle():
-        current_puzzle = get_current_puzzle()
+        puzzle = get_current_puzzle()
+        if puzzle is None:
+             print("Congratulations! You have escaped the escape room.")
+             return
+
+        if puzzle.is_locked_out():
+            print("The puzzle is locked out due to 3 incorrect attempts.")
+            return
+
+        result = run_puzzle(puzzle)
+
+        if result: 
+            next_puzzle = get_current_puzzle()
+
+            if next_puzzle is not None:
+                print("You may proceed to the next puzzle.")
+            else:
+                print("Congratulations! You have escaped the escape room.")
+
+        else: 
+            print("Incorrect answer. You may now return to the menu.")
+
