@@ -17,7 +17,7 @@ class CodeVault(EscapePuzzle):
         
         user_answer = int(user_answer.strip().upper())
 
-        if len(user_answer) != 4 and not user_answer.is_digit:
+        if len(user_answer) != 4 or not user_answer.isdigit():
             self.record_attempt()
             return False
 
