@@ -1,4 +1,7 @@
 
+from escape_puzzle import EscapePuzzle
+
+class LogicPuzzle(EscapePuzzle):
     def check_answer(self, user_answer):
 
         if self.get_status():
@@ -32,3 +35,4 @@
                       3 - self.get_attempts())
 
             return False
+
