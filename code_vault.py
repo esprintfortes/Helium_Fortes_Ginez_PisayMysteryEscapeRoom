@@ -1,0 +1,33 @@
+from escape_puzzle import EscapePuzzle
+
+class CodeVault(EscapePuzzle):
+    def __init__(self):
+        super().__init__("Final Security Lock", 5152)
+
+    def display_puzzle(self):
+        print("=== Final Security Lock ===")
+        print("Combine these clues:")
+        print("1. Number of letters in the decoded message from Puzzle 1.")
+        print("2. Original security code from Puzzle 2.")
+        print("3. Number of puzzles before this vault.")
+
+    def check_answer(self, user_answer):
+        if self.get_status() or self.is_locked_out():
+            return False
+        
+        user_answer = int(user_answer.strip().upper())
+
+        if len(user_answer) != 4 and not user_answer.is_digit:
+            self.record_attempt()
+            return False
+
+        if self.is_correct(user_answer):
+            self.mark_solved()
+            return True
+        else:
+            self.record_attempt()
+            return False
+
+
+
+
